@@ -2,9 +2,8 @@
 import { useState } from "react";
 import { Boton } from "@/components/interfaz/boton";
 import { ArrowRight, MapPin, Clock } from "lucide-react";
-import { INFO_NEGOCIO } from "@/lib/constantes";
+import { INFO_NEGOCIO, obtenerUrlWhatsAppPredeterminada } from "@/lib/constantes";
 import { usarEnVista } from "@/hooks/usar-en-vista";
-import { SelectorAsesor } from "@/components/portada/selector-asesor";
 function SeccionLlamadaAccion() {
   const { ref, estaVisible } = usarEnVista();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -48,15 +47,16 @@ function SeccionLlamadaAccion() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-4 mb-8 sm:mb-12">
-                  <SelectorAsesor>
-                    <Boton
-                      size="lg"
-                      className="bg-brand hover:bg-brand-light text-white px-4 sm:px-6 lg:px-8 h-11 sm:h-12 lg:h-14 text-xs sm:text-sm lg:text-base rounded-full group w-full sm:w-auto"
-                    >
+                  <Boton
+                    asChild
+                    size="lg"
+                    className="bg-brand hover:bg-brand-light text-white px-4 sm:px-6 lg:px-8 h-11 sm:h-12 lg:h-14 text-xs sm:text-sm lg:text-base rounded-full group w-full sm:w-auto"
+                  >
+                    <a href={obtenerUrlWhatsAppPredeterminada()} target="_blank" rel="noopener noreferrer">
                       Escribinos por WhatsApp
                       <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2 transition-transform group-hover:translate-x-1" />
-                    </Boton>
-                  </SelectorAsesor>
+                    </a>
+                  </Boton>
                 </div>
 
                 {

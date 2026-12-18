@@ -1,5 +1,6 @@
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { BotonWhatsApp } from "@/components/boton-whatsapp";
 import "./globals.css";
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -25,6 +26,7 @@ function DisenoRaiz({
   return <html lang="es" className="bg-background">
       <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         {children}
+        <BotonWhatsApp />
         <Analytics />
       </body>
     </html>;

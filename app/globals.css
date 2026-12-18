@@ -201,6 +201,24 @@
     }
   }
 
+  /* Onda que se expande en loop detrás del botón flotante de WhatsApp */
+  .onda-whatsapp {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #25D366;
+    animation: onda-whatsapp 2.2s ease-out infinite backwards;
+  }
+
+  .onda-whatsapp + .onda-whatsapp {
+    animation-delay: 1.1s;
+  }
+
+  @keyframes onda-whatsapp {
+    0%   { transform: scale(1);   opacity: 0.6; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+
   /* Hojas de coca: la ofrenda que cae al entrar */
   .pacha-hoja {
     position: absolute;
@@ -227,6 +245,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .onda-whatsapp {
+      animation: none;
+      opacity: 0;
+    }
+
     .pacha-hoja {
       animation: none !important;
       opacity: 0 !important;
