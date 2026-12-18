@@ -22,21 +22,31 @@ function TarjetaVehiculo({ vehicle, index = 0 }) {
     <div
     ref={ref}
     className={`group relative transition-all duration-700 ${estaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
-    style={{ transitionDelay: `${index * 100}ms` }}
+    style={{ transitionDelay: `${Math.min(index, 5) * 100}ms` }}
     onMouseEnter={() => setIsHovered(true)}
     onMouseLeave={() => setIsHovered(false)}
   >
       <div className="relative border border-foreground/10 bg-card overflow-hidden hover:border-foreground/30 transition-all duration-500">
         {/* Image */}
         <div
-          className="relative aspect-4/3 overflow-hidden cursor-pointer"
-          onClick={() => setModalOpen(true)}
+          className={`relative aspect-4/3 overflow-hidden ${vehicle.image ? "cursor-pointer" : ""}`}
+          onClick={vehicle.image ? () => setModalOpen(true) : undefined}
         >
-          <img
-            src={vehicle.image}
-            alt={obtenerNombreCompletoVehiculo(vehicle)}
-            className={`w-full h-full object-cover transition-transform duration-700 ${isHovered ? "scale-110" : "scale-100"}`}
-          />
+          {vehicle.image ? (
+            <img
+              src={vehicle.image}
+              alt={obtenerNombreCompletoVehiculo(vehicle)}
+              className={`w-full h-full object-cover transition-transform duration-700 ${isHovered ? "scale-110" : "scale-100"}`}
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-foreground/5 text-muted-foreground">
+              {vehicle.tipo === "moto"
+                ? <Bike className="w-12 h-12" strokeWidth={1.25} />
+                : <Car className="w-12 h-12" strokeWidth={1.25} />
+              }
+              <span className="text-xs sm:text-sm">Foto próximamente</span>
+            </div>
+          )}
           {/* Badges */}
           <div className="absolute top-3 left-3 flex items-center gap-2">
             {vehicle.condicion === "0km" && (
